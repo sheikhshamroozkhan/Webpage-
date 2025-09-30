@@ -1,0 +1,203 @@
+/* ------- Color palette tuned to the screenshot ------- */
+/* Top bar / header (almost black) */
+:root{
+  --nav-bg: #1f1f1f;
+  --nav-text: #e7e7e7;
+
+  /* Page background (very light gray) */
+  --page-bg: #e6e6e6;
+
+  /* Card border / photo frame */
+  --frame: #d3d3d3;
+
+  /* Section band behind table (medium-dark gray) */
+  --band: #6a6a6a;
+
+  /* Table header (dark gray) and body stripes */
+  --th-bg: #333333;
+  --th-text: #ffffff;
+  --row: #f0f0f0;
+  --row-alt: #e1e1e1;
+  --cell-border: #bdbdbd;
+
+  /* Buttons (dark) */
+  --btn-bg: #2f2f2f;
+  --btn-text: #f3f3f3;
+  --btn-shadow: #1a1a1a;
+}
+
+*{ box-sizing: border-box; }
+html,body{ height: 100%; }
+body{
+  margin: 0;
+  background: var(--page-bg);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: #111;
+}
+
+/* ------- Top Navigation ------- */
+.topbar{
+  background: var(--nav-bg);
+  color: var(--nav-text);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.wrap{
+  width: min(1200px, 94vw);
+  margin: 0 auto;
+}
+.navwrap{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+}
+.brand{
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+.nav a{
+  color: var(--nav-text);
+  text-decoration: none;
+  margin-left: 76px;
+  font-size: 14px;
+  opacity: .95;
+  ;
+}
+.nav a:hover{ opacity: 1; text-decoration: underline; }
+
+/* ------- About two-column area ------- */
+.about-area{
+  padding: 26px 0 10px;
+}
+.about-grid{
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+/* Photo block with light frame like the screenshot */
+.about-photo{
+  text-align: center;
+}
+.about-photo img{
+  width: 320px;
+  height: 320px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+  border: 14px solid var(--page-bg);  /* outer margin look */
+  outline: 6px solid var(--frame);    /* thin light-gray frame */
+  background: #fff;
+}
+.about-photo figcaption{
+  margin-top: 10px;
+  font-size: 20px;
+  color: #333;
+}
+
+/* Right column text */
+.about-text h2{
+  margin: 8px 0 8px;
+  letter-spacing: .5px;
+}
+.about-text p{
+  margin: 0 0 18px;
+  line-height: 1.5;
+  color: #333;
+}
+
+/* Buttons */
+.btn-row{ display: flex; gap: 18px; }
+.btn{
+  display: inline-block;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  padding: 10px 22px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 14px;
+  box-shadow: 0 2px 0 var(--btn-shadow) inset;
+  border: 1px solid #444;
+}
+.btn:active{ transform: translateY(1px); }
+
+/* ------- Darker horizontal band + table ------- */
+.band{
+  background: var(--band);
+  margin-top: 24px;
+  padding: 18px 0 34px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.15),
+              inset 0 -1px 0 rgba(0,0,0,.15);
+}
+.sec-title{
+  color: #fff;
+  text-align: center;
+  margin: 6px 0 14px;
+  font-size: 22px;
+}
+
+/* Table styles to match the screenshot */
+.table-wrap{
+  background: rgba(255,255,255,.08);
+  padding: 6px 10px 12px;
+  border-radius: 4px;
+}
+.qual-table{
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: transparent;
+}
+.qual-table thead th{
+  background: var(--th-bg);
+  color: var(--th-text);
+  font-weight: 600;
+  text-align: left;
+  padding: 10px 12px;
+  border-right: 1px solid #555;
+  font-size: 14px;
+}
+.qual-table thead th:last-child{ border-right: none; }
+
+.qual-table tbody td{
+  padding: 9px 12px;
+  font-size: 14px;
+  color: #111;
+  border-right: 1px solid var(--cell-border);
+  border-left: 1px solid var(--cell-border);
+}
+.qual-table tbody tr{
+  background: var(--row);
+}
+.qual-table tbody tr:nth-child(even){
+  background: var(--row-alt);
+}
+.qual-table tbody tr + tr td{
+  border-top: 1px solid var(--cell-border);
+}
+.qual-table tbody td:last-child,
+.qual-table thead th:last-child{
+  border-right: none;
+}
+
+/* Footer placeholder (thin gray strip like in the shot bottom) */
+.footer{
+  height: 20px;
+  background: #cfcfcf;
+}
+
+/* ------- Responsive tweaks ------- */
+@media (max-width: 900px){
+  .about-grid{
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .about-photo img{
+    width: 280px;
+    height: 280px;
+  }
+  .btn-row{ flex-wrap: wrap; }
+}
